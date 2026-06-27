@@ -1,4 +1,4 @@
-# IssueProject
+# Issue-App
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.12.
 
@@ -13,12 +13,12 @@ The project serves to create issues, display the details of a issue, and provide
 
 ## Structure
 
-dashboard.component.ts: Dashboard component that displays all issues for the current user. It loads the issues from the backend and allows navigation to the issue detail view or the new issue form.
-issue.detail.ts: Issue Detail Component that displays the details of a specific issue. It retrieves the issue ID from the route and loads the corresponding issue from the backend service.
-issue.form.ts: Issue Form Component that is responsible for creating a new issue. It provides a form for users to enter issue data and submits new issues to the backend service.
-issue.model.ts: The issue model that holds the information of a issue.
-error-handler.service.ts: Service for handling HTTP errors across the application. It distinguishes between client-side and server-side errors.
-issue-service.ts: Issue Service for handling API calls related to issues. Provides methods to fetch, create and check issues.
+- dashboard.component.ts: Dashboard component that displays all issues for the current user. It loads the issues from the backend and allows navigation to the issue detail view or the new issue form.
+- issue.detail.ts: Issue Detail Component that displays the details of a specific issue. It retrieves the issue ID from the route and loads the corresponding issue from the backend service.
+- issue.form.ts: Issue Form Component that is responsible for creating a new issue. It provides a form for users to enter issue data and submits new issues to the backend service.
+- issue.model.ts: The issue model that holds the information of a issue.
+- error-handler.service.ts: Service for handling HTTP errors across the application. It distinguishes between client-side and server-side errors.
+- issue-service.ts: Issue Service for handling API calls related to issues. Provides methods to fetch, create and check issues.
 
 ## Build
 
