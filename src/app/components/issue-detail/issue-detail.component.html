@@ -1,0 +1,44 @@
+<div *ngIf="issue" class="container">
+  <h2>Details</h2>
+  <div class="details-grid">
+    <div class="detail-item">
+      <span class="label">Art</span>
+      <span>{{ issue.type }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Status</span>
+      <span>{{ issue.status }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Erstellungs-Datum</span>
+      <span>{{ issue.createdDate | date: "dd.MM.yyyy" }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Ereignis-Datum</span>
+      <span>{{ issue.eventDate | date: "dd.MM.yyyy" }}</span>
+    </div>
+    <div class="detail-item full-width">
+      <span class="label">Beschreibung</span>
+      <p class="description">{{ issue.description }}</p>
+    </div>
+  </div>
+  <h3>Historie</h3>
+  <div class="table-wrapper">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Datum</th>
+          <th>Status</th>
+          <th>Kommentar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let h of issue.historyEntries">
+          <td>{{ h.date | date: "dd.MM.yyyy HH:mm" }}</td>
+          <td>{{ h.status }}</td>
+          <td>{{ h.comment }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

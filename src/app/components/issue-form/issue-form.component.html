@@ -1,0 +1,62 @@
+<div class="container">
+  <h2>Neues Anliegen</h2>
+  <form #issueForm="ngForm" (ngSubmit)="submit(issueForm)" class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Art</mat-label>
+      <mat-select name="type" [(ngModel)]="issue.type" required>
+        <mat-option value="">Bitte auswählen</mat-option>
+        <mat-option value="Technisches Problem">Technisches Problem</mat-option>
+        <mat-option value="Abrechnung">Abrechnung</mat-option>
+        <mat-option value="Zugang">Zugang</mat-option>
+        <mat-option value="Sonstiges">Sonstiges</mat-option>
+      </mat-select>
+      <mat-error *ngIf="issueForm.submitted && !issue.type">
+        Bitte wählen Sie eine Art aus.
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Ereignis-Datum</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        name="eventDate"
+        [(ngModel)]="issue.eventDate"
+        required
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="issueForm.submitted && !issue.eventDate">
+        Bitte geben Sie ein gültiges Datum ein.
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Beschreibung</mat-label>
+      <textarea
+        matInput
+        name="description"
+        [(ngModel)]="issue.description"
+        required
+        minlength="30"
+      >
+      </textarea>
+      <mat-error
+        *ngIf="
+          issueForm.submitted &&
+          (!issue.description || issue.description.length < 30)
+        "
+      >
+        Beschreibung muss mindestens 30 Zeichen enthalten.
+      </mat-error>
+    </mat-form-field>
+    <div class="button-container">
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="issueForm.invalid"
+      >
+        Speichern
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,37 @@
+<div class="container">
+  <h2>Meine Anliegen</h2>
+  <div class="button-container"></div>
+  <button mat-raised-button color="primary" (click)="newIssue()">
+    Neues Anliegen erstellen
+  </button>
+  <div>
+    <div class="table-wrapper">
+      <table class="app-table">
+        <thead>
+          <tr>
+            <th>Art</th>
+            <th>Status</th>
+            <th>Erstellungs-Datum</th>
+            <th>Gehe zu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let i of issueList">
+            <td>{{ i.type }}</td>
+            <td>{{ i.status }}</td>
+            <td>{{ i.createdDate | date: "dd.MM.yyyy" }}</td>
+            <td>
+              <button
+                mat-stroked-button
+                color="primary"
+                (click)="goToDetail(i.id)"
+              >
+                Details
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
